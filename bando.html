@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1280, user-scalable=no" />
+    <title>Bản đồ du lịch thành phố Cần Thơ</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <!-- 
+icon -->
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./image/THPT_NVH.jpg"
+    />
+    <link rel="apple-touch-icon" href="./image/THPT_NVH.jpg" />
+
+    <style>
+      body {
+        font-family: Inter, system-ui, sans-serif;
+        background: #f9fafb;
+        color: #1e40af;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        height: 100vh;
+      }
+
+      header {
+        background: white;
+        width: 100%;
+        text-align: center;
+        padding: 16px 0;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        font-family: "Playfair Display";
+        font-size: 22px;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      #map-frame {
+        flex: 1;
+        width: 90%;
+        margin-top: 20px;
+        border: none;
+        border-radius: 16px;
+        box-shadow: 0 6px 26px rgba(16, 24, 40, 0.08);
+        margin-left: 30px;
+      }
+
+      .button-container {
+        text-align: center;
+        padding: 12px 0;
+        flex-shrink: 0;
+      }
+      button {
+        background: linear-gradient(90deg, #16a34a, #10b981);
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 10px;
+        cursor: pointer;
+        margin-top: 12px;
+        transition: transform 0.2s ease;
+      }
+
+      button:hover {
+        transform: translateY(-3px);
+      }
+
+      footer {
+        background: white;
+        width: 100%;
+        text-align: center;
+        padding: 12px;
+        font-size: 14px;
+        color: #6b7280;
+        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+        flex-shrink: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Nhúng bản đồ QGIS -->
+    <iframe
+      id="map-frame"
+      src="./qgis2web_2025_12_22-15_29_16_757494/"
+      title="Bản đồ QGIS"
+    ></iframe>
+
+    <div class="button-container">
+      <button onclick="window.location.href='index.html'">
+        ⬅ Quay lại trang chủ
+      </button>
+    </div>
+
+    <footer>© <span id="year"></span> Du lịch thành phố Cần Thơ</footer>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
