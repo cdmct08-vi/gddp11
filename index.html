@@ -1787,6 +1787,9 @@ th, td {
 
       const app = initializeApp(firebaseConfig);
       const database = getDatabase(app);
+      const SITE_ID = "web_moi";
+
+
 
       function generateSessionId() {
         return (
@@ -1808,8 +1811,10 @@ th, td {
 
       async function initializeCounter() {
         const sessionId = getSessionId();
-        const statsRef = ref(database, "stats");
-        const sessionRef = ref(database, "sessions/" + sessionId);
+        const statsRef = ref(database, "stats/" + SITE_ID);
+
+       const sessionRef = ref(database, "sessions/" + SITE_ID + "/" + sessionId);
+
 
         try {
           const snapshot = await get(statsRef);
@@ -1886,7 +1891,7 @@ th, td {
       }
 
       async function updateOnlineCount() {
-        const sessionsRef = ref(database, "sessions");
+        const sessionsRef = ref(database, "sessions/" + SITE_ID);
         try {
           const snapshot = await get(sessionsRef);
           if (snapshot.exists()) {
